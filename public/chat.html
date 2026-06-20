@@ -1,56 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    
-    <title>WhatsApp Clone</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Chat</title>
+
+    <link
+    rel="stylesheet"
+    href="css/style.css">
+
 </head>
 <body>
 
 <div class="container">
 
-    <!-- Sidebar -->
     <div class="sidebar">
 
         <h2>Chats</h2>
 
         <div class="contact">
-            Aldi
+            eci
         </div>
 
         <div class="contact">
-            Budi
+            bila
         </div>
 
         <div class="contact">
-            Citra
+            yeni
         </div>
 
     </div>
 
-    <!-- Chat Area -->
     <div class="chat-area">
 
-        <!-- Header -->
         <div class="header">
 
-            <span class="online"></span>
+            <div class="user-info">
 
-            <span id="username">
-                User
-            </span>
+                <img
+                    id="profile-picture"
+                    src="https://via.placeholder.com/45"
+                    alt="Profile"
+                    onclick="document.getElementById('profile-upload').click()"
+                >
+
+                <div class="user-header">
+
+                    <div id="username">
+                        User
+                    </div>
+
+                    <div id="status">
+                        Online
+                    </div>
+
+                </div>
+
+            </div>
+
+            <input
+                type="file"
+                id="profile-upload"
+                accept="image/*"
+                hidden
+            >
+
 
         </div>
 
-        <!-- Chat Messages -->
         <div id="chat-box"></div>
 
-        <!-- Typing Indicator -->
         <div id="typing"></div>
 
-        <!-- Input -->
         <div class="input-area">
+
+            <input
+                type="file"
+                id="image"
+                accept="image/*"
+                hidden
+            >
+
+            <button
+                onclick="document.getElementById('image').click()">
+
+                📷
+
+            </button>
 
             <input
                 type="text"
@@ -59,8 +101,11 @@
                 onkeyup="typing()"
             >
 
-            <button onclick="sendMessage()">
+            <button
+                onclick="sendMessage()">
+
                 Send
+
             </button>
 
         </div>

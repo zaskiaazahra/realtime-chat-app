@@ -6,283 +6,268 @@
 }
 
 body{
-    background:#FFF5F1;
+    background:#f8f1ed;
 }
-
-/* ================= LOGIN & REGISTER ================= */
-
-.auth-container{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(
-        135deg,
-        #FFD6C9,
-        #FFBFA3
-    );
-}
-
-.auth-card{
-
-    width:400px;
-
-    background:white;
-
-    padding:40px;
-
-    border-radius:25px;
-
-    box-shadow:
-    0 15px 35px rgba(0,0,0,.15);
-
-    text-align:center;
-}
-
-.auth-card h2{
-
-    color:#E88C73;
-
-    font-size:30px;
-
-    margin-bottom:10px;
-
-    font-weight:700;
-}
-
-.auth-card p{
-
-    color:#777;
-
-    margin-bottom:25px;
-
-    font-size:15px;
-}
-
-.auth-card input{
-
-    width:100%;
-
-    padding:14px;
-
-    margin-bottom:15px;
-
-    border:1px solid #eee;
-
-    border-radius:12px;
-
-    background:#FFF8F5;
-
-    font-size:15px;
-}
-
-.auth-card input:focus{
-
-    outline:none;
-
-    border-color:#E88C73;
-}
-
-.auth-card button{
-
-    width:100%;
-
-    padding:14px;
-
-    border:none;
-
-    background:#E88C73;
-
-    color:white;
-
-    border-radius:12px;
-
-    cursor:pointer;
-
-    font-size:16px;
-
-    transition:.3s;
-}
-
-.auth-card button:hover{
-
-    background:#D97757;
-}
-
-.link{
-
-    margin-top:15px;
-}
-
-.link a{
-
-    text-decoration:none;
-
-    color:#E88C73;
-
-    font-weight:bold;
-}
-
-/* ================= CHAT ================= */
 
 .container{
     display:flex;
     height:100vh;
 }
 
+/* ================= SIDEBAR ================= */
+
 .sidebar{
-
     width:30%;
-
-    background:#FFF8F5;
-
+    background:#f7efea;
+    border-right:1px solid #ddd;
     padding:20px;
-
-    border-right:1px solid #f0d8ce;
 }
 
 .sidebar h2{
-
-    color:#D97757;
-
+    color:#d9856b;
     margin-bottom:20px;
 }
 
 .contact{
-
-    padding:15px;
-
     background:white;
-
-    margin-bottom:10px;
-
-    border-radius:12px;
-
+    padding:18px;
+    margin-bottom:12px;
+    border-radius:15px;
     cursor:pointer;
-
-    transition:.3s;
+    transition:0.3s;
 }
 
 .contact:hover{
-
-    background:#FFEAE1;
+    background:#ffe5dc;
 }
 
+/* ================= CHAT AREA ================= */
+
 .chat-area{
-
     width:70%;
-
     display:flex;
-
     flex-direction:column;
 }
 
 .header{
-
-    background:#E88C73;
-
+    background:#e38b72;
     color:white;
-
-    padding:20px;
-
+    padding:25px;
     font-size:18px;
-
-    font-weight:600;
+    font-weight:bold;
 }
 
 .online{
-
-    width:10px;
-
-    height:10px;
-
-    background:#7CFC00;
-
+    width:12px;
+    height:12px;
+    background:lime;
     border-radius:50%;
-
     display:inline-block;
-
-    margin-right:8px;
+    margin-right:10px;
 }
+
+/* ================= CHAT BOX ================= */
 
 #chat-box{
-
     flex:1;
-
     padding:20px;
-
-    background:#FFF5F1;
-
     overflow-y:auto;
+    background:#f4ece8;
+    display:flex;
+    flex-direction:column;
 }
+
+/* ================= CHAT BUBBLE ================= */
 
 .message{
-
-    background:#FFE5D9;
-
-    width:max-content;
-
-    max-width:70%;
-
-    padding:12px 15px;
-
-    margin-bottom:10px;
-
+    max-width:300px;
+    padding:12px 16px;
+    margin:8px 0;
     border-radius:15px;
-
-    box-shadow:
-    0 2px 5px rgba(0,0,0,.05);
+    word-wrap:break-word;
+    font-size:16px;
 }
+
+.my-message{
+    background:#f6b8a2;
+    margin-left:auto;
+    border-bottom-right-radius:5px;
+}
+
+.other-message{
+    background:white;
+    margin-right:auto;
+    border-bottom-left-radius:5px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.08);
+}
+
+/* ================= TYPING ================= */
 
 #typing{
-
     padding-left:20px;
-
-    color:#999;
-
-    font-size:14px;
+    color:#888;
+    font-style:italic;
+    height:25px;
 }
 
+/* ================= INPUT ================= */
+
 .input-area{
-
     display:flex;
-
-    padding:12px;
-
+    padding:15px;
     background:white;
-
-    border-top:1px solid #eee;
+    border-top:1px solid #ddd;
 }
 
 .input-area input{
-
     flex:1;
-
-    padding:12px;
-
+    padding:14px;
     border:1px solid #ddd;
+    border-radius:15px;
+    outline:none;
+    font-size:15px;
+}
 
-    border-radius:12px;
+.input-area input:focus{
+    border-color:#e38b72;
 }
 
 .input-area button{
-
-    margin-left:10px;
-
-    padding:12px 20px;
-
+    margin-left:12px;
+    padding:12px 25px;
     border:none;
-
-    background:#E88C73;
-
+    border-radius:15px;
+    background:#e38b72;
     color:white;
-
-    border-radius:12px;
-
+    font-size:15px;
     cursor:pointer;
+    transition:0.3s;
 }
 
 .input-area button:hover{
-
-    background:#D97757;
+    background:#d9775e;
 }
+
+/* ================= LOGIN & REGISTER ================= */
+
+.auth-container{
+    width:420px;
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.auth-container h1{
+    text-align:center;
+    color:#d9856b;
+    margin-bottom:10px;
+}
+
+.auth-container p{
+    text-align:center;
+    color:#777;
+    margin-bottom:30px;
+}
+
+.auth-container input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:15px;
+}
+
+.auth-container button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background:#e38b72;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.auth-container button:hover{
+    background:#d9775e;
+}
+
+.auth-link{
+    text-align:center;
+    margin-top:15px;
+}
+
+.auth-link a{
+    color:#d9856b;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.time{
+
+    font-size:11px;
+
+    margin-top:5px;
+
+    text-align:right;
+
+    opacity:.6;
+}
+
+.user-header{
+    display:flex;
+    flex-direction:column;
+}
+
+#username{
+    font-size:18px;
+    font-weight:bold;
+    color:white;
+}
+
+#status{
+    font-size:12px;
+    color:#fff5f1;
+    margin-top:3px;
+}
+
+.chat-image{
+
+    max-width:250px;
+
+    max-height:250px;
+
+    width:auto;
+
+    height:auto;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    display:block;
+}
+
+.user-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+#profile-picture{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:2px solid white;
+}
+
