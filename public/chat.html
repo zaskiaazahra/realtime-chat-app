@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>WhatsApp Clone</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>Chats</h2>
+
+        <div class="contact">
+            Aldi
+        </div>
+
+        <div class="contact">
+            Budi
+        </div>
+
+        <div class="contact">
+            Citra
+        </div>
+
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-area">
+
+        <!-- Header -->
+        <div class="header">
+
+            <span class="online"></span>
+
+            <span id="username">
+                User
+            </span>
+
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-box"></div>
+
+        <!-- Typing Indicator -->
+        <div id="typing"></div>
+
+        <!-- Input -->
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="message"
+                placeholder="Type a message..."
+                onkeyup="typing()"
+            >
+
+            <button onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/chat.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#FFF5F1;
+}
+
+/* ================= LOGIN & REGISTER ================= */
+
+.auth-container{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #FFD6C9,
+        #FFBFA3
+    );
+}
+
+.auth-card{
+
+    width:400px;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.15);
+
+    text-align:center;
+}
+
+.auth-card h2{
+
+    color:#E88C73;
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+    font-weight:700;
+}
+
+.auth-card p{
+
+    color:#777;
+
+    margin-bottom:25px;
+
+    font-size:15px;
+}
+
+.auth-card input{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-bottom:15px;
+
+    border:1px solid #eee;
+
+    border-radius:12px;
+
+    background:#FFF8F5;
+
+    font-size:15px;
+}
+
+.auth-card input:focus{
+
+    outline:none;
+
+    border-color:#E88C73;
+}
+
+.auth-card button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    background:#E88C73;
+
+    color:white;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+}
+
+.auth-card button:hover{
+
+    background:#D97757;
+}
+
+.link{
+
+    margin-top:15px;
+}
+
+.link a{
+
+    text-decoration:none;
+
+    color:#E88C73;
+
+    font-weight:bold;
+}
+
+/* ================= CHAT ================= */
+
+.container{
+    display:flex;
+    height:100vh;
+}
+
+.sidebar{
+
+    width:30%;
+
+    background:#FFF8F5;
+
+    padding:20px;
+
+    border-right:1px solid #f0d8ce;
+}
+
+.sidebar h2{
+
+    color:#D97757;
+
+    margin-bottom:20px;
+}
+
+.contact{
+
+    padding:15px;
+
+    background:white;
+
+    margin-bottom:10px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.contact:hover{
+
+    background:#FFEAE1;
+}
+
+.chat-area{
+
+    width:70%;
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.header{
+
+    background:#E88C73;
+
+    color:white;
+
+    padding:20px;
+
+    font-size:18px;
+
+    font-weight:600;
+}
+
+.online{
+
+    width:10px;
+
+    height:10px;
+
+    background:#7CFC00;
+
+    border-radius:50%;
+
+    display:inline-block;
+
+    margin-right:8px;
+}
+
+#chat-box{
+
+    flex:1;
+
+    padding:20px;
+
+    background:#FFF5F1;
+
+    overflow-y:auto;
+}
+
+.message{
+
+    background:#FFE5D9;
+
+    width:max-content;
+
+    max-width:70%;
+
+    padding:12px 15px;
+
+    margin-bottom:10px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 2px 5px rgba(0,0,0,.05);
+}
+
+#typing{
+
+    padding-left:20px;
+
+    color:#999;
+
+    font-size:14px;
+}
+
+.input-area{
+
+    display:flex;
+
+    padding:12px;
+
+    background:white;
+
+    border-top:1px solid #eee;
+}
+
+.input-area input{
+
+    flex:1;
+
+    padding:12px;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+}
+
+.input-area button{
+
+    margin-left:10px;
+
+    padding:12px 20px;
+
+    border:none;
+
+    background:#E88C73;
+
+    color:white;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+.input-area button:hover{
+
+    background:#D97757;
+}
