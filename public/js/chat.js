@@ -1,45 +1,32 @@
 const socket = io();
 
-const username =
-localStorage.getItem('username');
+const username = localStorage.getItem("username");
 
-if (username) {
+let selectedUser = "";
 
-    const usernameElement =
-    document.getElementById('username');
+const userList = document.getElementById("user-list");
 
-    if (usernameElement) {
+const chatBox = document.getElementById("chat-box");
 
-        usernameElement.innerText =
-        username;
+const usernameHeader = document.getElementById("username");
 
-    }
+const status = document.getElementById("status");
 
-}
+// ==================== PROFILE ====================
 
-// ==================== LOAD PROFILE ====================
+usernameHeader.innerText = username;
 
-fetch(
-    '/profile/' +
-    username
-)
+fetch("/profile/" + username)
 
-.then(res => res.json())
+.then(res=>res.json())
 
-.then(data => {
+.then(data=>{
 
-    if(
-        data &&
-        data.profile_picture
-    ){
+    if(data.profile_picture){
 
-        document
-        .getElementById(
-            'profile-picture'
-        )
-        .src =
-        '/uploads/' +
-        data.profile_picture;
+        document.getElementById("profile-picture").src=
+
+        "/uploads/"+data.profile_picture;
 
     }
 
@@ -47,129 +34,217 @@ fetch(
 
 // ==================== ONLINE ====================
 
-socket.emit(
-    'user_online',
-    username
-);
+socket.emit("user_online",username);
 
-socket.on(
-    'online_users',
-    (users) => {
+socket.on("online_users",(users)=>{
 
-        const status =
-        document.getElementById(
-            'status'
-        );
+    if(selectedUser==="") return;
 
-        if (!status) return;
+    if(users.includes(selectedUser)){
 
-        if (
-            users.includes(
-                username
-            )
-        ) {
+        status.innerHTML="🟢 Online";
 
-            status.innerHTML =
-            'Online';
+    }else{
 
-        } else {
-
-            status.innerHTML =
-            'Offline';
-
-        }
+        status.innerHTML="⚪ Offline";
 
     }
-);
-
-// ==================== LOAD CHAT ====================
-
-fetch('/messages')
-
-.then(res => res.json())
-
-.then(data => {
-
-    const chatBox =
-    document.getElementById('chat-box');
-
-    data.forEach(chat => {
-
-        const myClass =
-        chat.username === username
-        ? 'my-message'
-        : 'other-message';
-
-        const time =
-        new Date(chat.created_at)
-        .toLocaleTimeString(
-            'id-ID',
-            {
-                hour:'2-digit',
-                minute:'2-digit'
-            }
-        );
-
-        let content = '';
-
-        if(chat.image){
-
-            content =
-            `<img
-                src="/uploads/${chat.image}"
-                class="chat-image">`;
-
-        }else{
-
-            content =
-            chat.message;
-
-        }
-
-        chatBox.innerHTML +=
-        `
-        <div class="message ${myClass}">
-
-            <div>
-                ${content}
-            </div>
-
-            <div class="time">
-                ${time}
-            </div>
-
-        </div>
-        `;
-
-    });
 
 });
 
-// ==================== SEND TEXT ====================
+// ==================== LOAD USERS ====================
 
-function sendMessage() {
+function loadUsers(){
 
-    const message =
-    document.getElementById('message').value;
+fetch("/users/"+username)
 
-    if (
-        message.trim() === ''
-    ) return;
+.then(res=>res.json())
 
-    socket.emit(
-        'send_message',
-        {
-            username,
-            message
-        }
-    );
+.then(users=>{
 
-    document
-    .getElementById('message')
-    .value = '';
+userList.innerHTML="";
+
+users.forEach(user=>{
+
+userList.innerHTML+=`
+
+<div class="contact"
+
+onclick="selectUser('${user.username}')">
+
+<img
+
+<img
+src="${user.profile_picture ? '/uploads/' + user.profile_picture : ''}"
+onerror="this.style.display='none'"
+style="width:45px;height:45px;border-radius:50%;margin-right:10px;object-fit:cover;">
+
+${user.username}
+
+</div>
+
+`;
+
+});
+
+});
 
 }
 
+loadUsers();
+
+// ==================== SELECT USER ====================
+
+window.selectUser=function(user){
+
+    selectedUser=user.trim();
+
+    console.log("SELECT =",selectedUser);
+
+    usernameHeader.innerHTML=user;
+
+    loadMessages();
+
+}
+
+// ==================== LOAD CHAT ====================
+
+function loadMessages(){
+
+    if(selectedUser==="") return;
+
+    fetch(`/messages/${username}/${selectedUser}`)
+
+    .then(res=>res.json())
+
+    .then(data=>{
+
+        chatBox.innerHTML="";
+
+        data.forEach(chat=>{
+
+            const myClass=
+            chat.sender===username
+            ?"my-message"
+            :"other-message";
+
+            const content=
+            chat.image
+            ?`<img src="/uploads/${chat.image}" class="chat-image">`
+            :chat.message;
+
+            const time=
+            new Date(chat.created_at)
+            .toLocaleTimeString(
+                "id-ID",
+                {
+                    hour:"2-digit",
+                    minute:"2-digit"
+                }
+            );
+            console.log({
+    receiver: chat.receiver,
+    username: username,
+    sender: chat.sender,
+    selectedUser: selectedUser,
+    is_read: chat.is_read
+});
+
+           chatBox.innerHTML += `
+<div class="message ${myClass}"
+     ondblclick="deleteMessage(${chat.id})">
+
+    <div>
+        ${content}
+    </div>
+
+    <div class="message-footer">
+
+        <span class="time">
+            ${time}
+        </span>
+
+        ${
+            chat.sender===username
+            ? `<span class="check" id="check-${chat.id}">
+                ${chat.is_read ? "✓✓" : "✓"}
+               </span>`
+            : ""
+        }
+
+    </div>
+
+</div>
+`;
+            if(
+
+                chat.receiver===username &&
+
+                chat.sender===selectedUser &&
+
+                chat.is_read==0
+
+            ){
+
+                socket.emit(
+
+                    "message_read",
+
+                    chat.id
+
+                );
+
+            }
+
+        });
+
+        chatBox.scrollTop=
+        chatBox.scrollHeight;
+        data.forEach(chat => {
+
+    if (
+        chat.receiver === username &&
+        chat.sender === selectedUser &&
+        chat.is_read == 0
+    ) {
+
+        console.log("KIRIM READ:", chat.id);
+
+socket.emit("message_read", chat.id);
+
+    }
+
+});
+    });
+
+}
+
+
+// ==================== SEND TEXT ====================
+
+function sendMessage(){
+
+    const input =
+    document.getElementById("message");
+
+    const message =
+    input.value.trim();
+
+    if(message==="" || selectedUser==="") return;
+
+    socket.emit("send_message",{
+
+    sender: username.trim(),
+
+    receiver: selectedUser.trim(),
+
+    message
+
+});
+
+    input.value="";
+
+}
 // ==================== SEND IMAGE ====================
 
 document
@@ -180,6 +255,7 @@ document
 
         const file =
         this.files[0];
+        if(selectedUser==="") return;
 
         if(!file) return;
 
@@ -204,11 +280,11 @@ document
         await response.json();
 
         socket.emit(
-            'send_image',
+            "send_image",
             {
-                username,
-                image:
-                result.filename
+                sender: username,
+                receiver: selectedUser,
+                image: result.filename
             }
         );
 
@@ -236,119 +312,53 @@ document
 
 // ==================== RECEIVE TEXT ====================
 
-socket.on(
-    'receive_message',
-    (data)=>{
+socket.on("receive_message", () => {
 
-        const myClass =
-        data.username === username
-        ? 'my-message'
-        : 'other-message';
+    loadMessages();
 
-        const time =
-        new Date()
-        .toLocaleTimeString(
-            'id-ID',
-            {
-                hour:'2-digit',
-                minute:'2-digit'
-            }
-        );
+});
+socket.on("receive_image", () => {
 
-        const chatBox =
-        document.getElementById(
-            'chat-box'
-        );
+    loadMessages();
 
-        chatBox.innerHTML +=
-        `
-        <div class="message ${myClass}">
-
-            <div>
-                ${data.message}
-            </div>
-
-            <div class="time">
-                ${time}
-            </div>
-
-        </div>
-        `;
-
-        chatBox.scrollTop =
-        chatBox.scrollHeight;
-
-    }
-);
-
-// ==================== RECEIVE IMAGE ====================
-
-socket.on(
-    'receive_image',
-    (data)=>{
-
-        const myClass =
-        data.username === username
-        ? 'my-message'
-        : 'other-message';
-
-        const chatBox =
-        document.getElementById(
-            'chat-box'
-        );
-
-        chatBox.innerHTML +=
-        `
-        <div class="message ${myClass}">
-
-            <img
-            src="/uploads/${data.image}"
-            class="chat-image">
-
-        </div>
-        `;
-
-        chatBox.scrollTop =
-        chatBox.scrollHeight;
-
-    }
-);
+});
 
 // ==================== TYPING ====================
 
 function typing(){
 
     socket.emit(
-        'typing',
-        username
-    );
+    "typing",
+    {
+        sender:username,
+        receiver:selectedUser
+    }
+);
 
 }
 
 socket.on(
-    'show_typing',
-    (user)=>{
+    "show_typing",
+    (data)=>{
+
+        if(data.sender!==selectedUser) return;
 
         document
-        .getElementById(
-            'typing'
-        )
-        .innerHTML =
-        `${user} sedang mengetik...`;
+        .getElementById("typing")
+        .innerHTML=
+
+        `${data.sender} sedang mengetik...`;
 
         setTimeout(()=>{
 
             document
-            .getElementById(
-                'typing'
-            )
-            .innerHTML='';
+            .getElementById("typing")
+            .innerHTML="";
 
         },1000);
 
     }
 );
-
 // ==================== PROFILE PICTURE ====================
 
 document
@@ -423,3 +433,55 @@ document
 
     }
 );
+
+socket.on(
+    "message_read",
+    (id)=>{
+
+        const check=
+
+        document.getElementById(
+
+            "check-"+id
+
+        );
+
+        if(check){
+
+            check.innerHTML="✓✓";
+
+            check.style.color="#4FC3F7";
+
+        }
+
+    }
+);
+let selectedMessageId = null;
+
+function deleteMessage(id){
+
+    selectedMessageId = id;
+
+    document.getElementById("deleteModal").style.display = "flex";
+
+}
+
+function confirmDelete(){
+
+    socket.emit("delete_message", selectedMessageId);
+
+    closeDelete();
+
+}
+
+function closeDelete(){
+
+    document.getElementById("deleteModal").style.display = "none";
+
+}
+
+socket.on("message_deleted", () => {
+
+    loadMessages();
+
+});

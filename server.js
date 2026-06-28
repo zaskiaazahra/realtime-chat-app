@@ -287,24 +287,59 @@ app.get(
     }
 );
 
+app.get(
+
+"/users/:username",
+
+(req,res)=>{
+
+db.query(
+
+"SELECT username,profile_picture FROM users WHERE username != ?",
+
+[req.params.username],
+
+(err,result)=>{
+
+res.json(result);
+
+}
+
+);
+
+});
+
 // ==================== GET MESSAGES ====================
 
-app.get('/messages', (req, res) => {
+app.get("/messages/:sender/:receiver",(req,res)=>{
+
+    const sender = req.params.sender.trim();
+    const receiver = req.params.receiver.trim();
 
     db.query(
 
-        'SELECT * FROM messages ORDER BY id ASC',
+        `
+        SELECT *
+        FROM messages
+        WHERE
+        (sender=? AND receiver=?)
+        OR
+        (sender=? AND receiver=?)
+        ORDER BY id ASC
+        `,
 
-        (err, result) => {
+        [
+            sender,
+            receiver,
+            receiver,
+            sender
+        ],
 
-            if (err) {
+        (err,result)=>{
 
+            if(err){
                 console.log(err);
-
-                return res
-                .status(500)
-                .json([]);
-
+                return res.json([]);
             }
 
             res.json(result);
@@ -314,7 +349,6 @@ app.get('/messages', (req, res) => {
     );
 
 });
-
 // ==================== SOCKET IO ====================
 
 io.on(
@@ -329,110 +363,190 @@ io.on(
         // USER ONLINE
 
         socket.on(
-            'user_online',
-            (username) => {
+    "user_online",
+    (username)=>{
 
-                onlineUsers[
-                    socket.id
-                ] = username;
+        socket.username=username;
 
-                io.emit(
-                    'online_users',
-                    Object.values(
-                        onlineUsers
-                    )
-                );
+        onlineUsers[username]=socket.id;
 
-            }
+        io.emit(
+            "online_users",
+            Object.keys(onlineUsers)
         );
 
+    }
+);
         // SEND TEXT
 
         socket.on(
-            'send_message',
-            (data) => {
+    "send_message",
+    (data)=>{
+    console.log(data);
+        db.query(
 
-                db.query(
+            `
+            INSERT INTO messages
+            (sender,receiver,message)
+            VALUES (?,?,?)
+            `,
 
-                    'INSERT INTO messages (username,message) VALUES (?,?)',
+            [
+                data.sender,
+                data.receiver,
+                data.message
+            ],
 
-                    [
-                        data.username,
-                        data.message
-                    ],
+            (err,result)=>{
 
-                    (err) => {
+                if(err){
 
-                        if (err) {
+                    console.log(err);
 
-                            console.log(err);
+                    return;
 
-                            return;
+                }
 
-                        }
+                io.emit(
 
-                        io.emit(
-                            'receive_message',
-                            data
-                        );
+                    "receive_message",
+
+                    {
+
+                        id:result.insertId,
+
+                        sender:data.sender,
+
+                        receiver:data.receiver,
+
+                        message:data.message,
+
+                        created_at:new Date(),
+
+                        is_read:0
 
                     }
 
                 );
 
             }
+
         );
+
+    }
+);
 
         // SEND IMAGE
 
         socket.on(
-            'send_image',
-            (data) => {
+    "send_image",
+    (data)=>{
 
-                db.query(
+        db.query(
 
-                    'INSERT INTO messages (username,image) VALUES (?,?)',
+            `
+            INSERT INTO messages
+            (sender,receiver,image)
+            VALUES (?,?,?)
+            `,
 
-                    [
-                        data.username,
-                        data.image
-                    ],
+            [
+                data.sender,
+                data.receiver,
+                data.image
+            ],
 
-                    (err) => {
+            (err,result)=>{
 
-                        if (err) {
+                if(err){
 
-                            console.log(err);
+                    console.log(err);
 
-                            return;
+                    return;
 
-                        }
+                }
 
-                        io.emit(
-                            'receive_image',
-                            data
-                        );
+                io.emit(
+
+                    "receive_image",
+
+                    {
+
+                        id:result.insertId,
+
+                        sender:data.sender,
+
+                        receiver:data.receiver,
+
+                        image:data.image,
+
+                        created_at:new Date(),
+
+                        is_read:0
 
                     }
 
                 );
 
             }
+
         );
 
+    }
+);
         // TYPING
 
-        socket.on(
-            'typing',
-            (username) => {
+       socket.on(
+    "typing",
+    (data)=>{
 
-                socket.broadcast.emit(
-                    'show_typing',
-                    username
-                );
+        io.emit(
 
-            }
+            "show_typing",
+
+            data
+
         );
+
+    }
+);
+        // ==================== MESSAGE READ ====================
+
+socket.on("message_read",(id)=>{
+
+    console.log("SERVER TERIMA:", id);
+
+    db.query(
+        "UPDATE messages SET is_read=1 WHERE id=?",
+        [id],
+        (err,result)=>{
+
+            console.log("ERR:", err);
+            console.log("RESULT:", result);
+
+            io.emit("message_read", id);
+
+        }
+    );
+
+});
+socket.on("delete_message",(id)=>{
+
+    db.query(
+
+        "DELETE FROM messages WHERE id=?",
+
+        [id],
+
+        ()=>{
+
+            io.emit("message_deleted",id);
+
+        }
+
+    );
+
+});
 
         // DISCONNECT
 
@@ -441,15 +555,12 @@ io.on(
             () => {
 
                 delete onlineUsers[
-                    socket.id
-                ];
-
+    socket.username
+];
                 io.emit(
-                    'online_users',
-                    Object.values(
-                        onlineUsers
-                    )
-                );
+    "online_users",
+    Object.keys(onlineUsers)
+);
 
                 console.log(
                     'User Disconnected'
@@ -465,6 +576,7 @@ io.on(
 
 server.listen(
     3000,
+    '0.0.0.0',
     () => {
 
         console.log(

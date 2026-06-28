@@ -15,6 +15,7 @@
     href="css/style.css">
 
 </head>
+
 <body>
 
 <div class="container">
@@ -23,18 +24,7 @@
 
         <h2>Chats</h2>
 
-        <div class="contact">
-            eci
-        </div>
-
-        <div class="contact">
-            bila
-        </div>
-
-        <div class="contact">
-            yeni
-        </div>
-
+        <div id="user-list"></div>
     </div>
 
     <div class="chat-area">
@@ -117,5 +107,20 @@
 <script src="/socket.io/socket.io.js"></script>
 <script src="js/chat.js"></script>
 
+<div id="deleteModal" class="delete-modal">
+
+    <div class="delete-box">
+
+        <button onclick="confirmDelete()">
+            🗑 Hapus untuk saya
+        </button>
+
+        <button onclick="closeDelete()">
+            Batal
+        </button>
+
+    </div>
+
+</div>
 </body>
 </html>
